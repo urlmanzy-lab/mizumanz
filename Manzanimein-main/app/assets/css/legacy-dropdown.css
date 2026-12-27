@@ -1,0 +1,57 @@
+/* Apple Popover Dropdown Menu Items (Light & Dark) */
+
+.dd-hatch.c-g4wh4e,
+.dd-arc.c-g4wh4e,
+.dd-dots.c-g4wh4e {
+  display: none;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--foreground);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  background: transparent;
+}
+
+.dropdown-item:not(:disabled):hover {
+  background: var(--apple-fill);
+  color: var(--primary);
+}
+
+.dropdown-item-active {
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.dropdown-item:disabled {
+  cursor: default;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.3rem 0.5rem;
+}
+
+.dropdown-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dropdown-danger {
+  color: #ef4444;
+}
+
+.dropdown-danger:hover {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #dc2626 !important;
+}

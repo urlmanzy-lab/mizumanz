@@ -1,0 +1,70 @@
+name: Build Manzanimein TV Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "android-tv/**"
+      - ".github/workflows/build-tv-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-tv-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/manzanimein-tv-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias manzanimein \
+            -storepass manzanimein123 -keypass manzanimein123 \
+            -dname "CN=Manzanimein TV, OU=TV, O=Manzanimein, L=Web, S=Web, C=US"
+
+      - name: Build signed Release TV APK
+        working-directory: android-tv
+        env:
+          KEYSTORE_PATH: /tmp/manzanimein-tv-release.jks
+          KEYSTORE_PASS: manzanimein123
+          KEY_ALIAS: manzanimein
+          KEY_PASS: manzanimein123
+        run: gradle assembleRelease --no-daemon
+
+      - name: Prepare TV APK artifact
+        run: cp android-tv/app/build/outputs/apk/release/app-release.apk Manzanimein-TV-v1.0.0.apk
+
+      - name: Upload TV APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manzanimein-TV-APK
+          path: Manzanimein-TV-v1.0.0.apk
+
+      - name: Publish GitHub Release tv-v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tv-v1.0.0
+          name: Manzanimein Android TV v1.0.0
+          body: |
+            Official Manzanimein Android TV / Google TV APK (`Manzanimein-TV-v1.0.0.apk`).
+            - Leanback Launcher banner & landscape 10-foot UI
+            - D-pad crimson focus ring & media remote controls (Play/Pause/Back/Menu)
+            - Built-in Mirror Switcher (Vercel <-> Cloudflare Workers)
+          files: Manzanimein-TV-v1.0.0.apk

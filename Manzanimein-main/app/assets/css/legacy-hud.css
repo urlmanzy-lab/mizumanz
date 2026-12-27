@@ -1,0 +1,166 @@
+/* Lightweight HUD / Notice / Editorial CSS Rules (iPad-optimized) */
+
+.hud-corner,
+.hud-vents,
+.notice-hatch,
+.notice-arc,
+.notice-ruler {
+  display: none;
+}
+
+.notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--apple-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--apple-specular), var(--apple-shadow);
+}
+
+.notice-link {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.notice-link:hover {
+  background-color: var(--apple-fill);
+}
+
+.notice-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--primary);
+  background: var(--accent);
+}
+
+.notice-eyebrow-text {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.notice-text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+
+.notice-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background: var(--apple-fill);
+  border: 1px solid var(--border);
+}
+
+.notice-dismiss {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 0.75rem;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  background: var(--apple-fill);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.notice-dismiss:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
+
+.top-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-tab {
+  position: relative;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.top-tab:hover:not(:disabled) {
+  color: var(--foreground);
+}
+
+.top-tab.is-active {
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.h-badge {
+  height: 2rem;
+}
+
+.day-tile {
+  border-radius: 12px;
+}
+
+.sched-head {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.sched-row {
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.sched-row:hover {
+  background: var(--apple-fill);
+}
+
+.sched-row.is-delayed {
+  background: rgba(var(--primary-rgb), 0.08);
+}
+
+.no-scrollbar.c-1ndqx91 {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar.c-1ndqx91::-webkit-scrollbar {
+  display: none;
+}
+
+.terms-container {
+  min-height: calc(100vh - 4rem);
+  background: transparent;
+  padding: 2.5rem 1.5rem 4rem;
+  max-width: 860px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+}

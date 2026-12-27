@@ -1,0 +1,70 @@
+name: Build Manzanimein Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/manzanimein-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias manzanimein \
+            -storepass manzanimein123 -keypass manzanimein123 \
+            -dname "CN=Manzanimein, OU=App, O=Manzanimein, L=Web, S=Web, C=US"
+
+      - name: Build signed Release APK
+        working-directory: android
+        env:
+          KEYSTORE_PATH: /tmp/manzanimein-release.jks
+          KEYSTORE_PASS: manzanimein123
+          KEY_ALIAS: manzanimein
+          KEY_PASS: manzanimein123
+        run: gradle assembleRelease --no-daemon
+
+      - name: Prepare APK artifact
+        run: cp android/app/build/outputs/apk/release/app-release.apk Manzanimein-v1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manzanimein-APK
+          path: Manzanimein-v1.0.0.apk
+
+      - name: Publish GitHub Release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Manzanimein Android v1.0.0
+          body: |
+            Official Manzanimein Android APK (`Manzanimein-v1.0.0.apk`) powered by https://manzanimein.vercel.app.
+            - Crimson & Black interface with cute bunny-girl launcher icon
+            - Built-in zero-config anime streaming, manga reader & AniList sync
+            - Native fullscreen video playback & offline retry screen
+          files: Manzanimein-v1.0.0.apk

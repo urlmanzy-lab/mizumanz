@@ -1,0 +1,345 @@
+/* Apple Maps Place Inspector & Apple TV Episode Cards (iPad-lightweight) */
+
+.anime-rating {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--apple-surface-subtle);
+  padding: 0.85rem 0.95rem 0.75rem;
+}
+
+.ar-arc,
+.ar-dots,
+.ep-arc,
+.ep-notch {
+  display: none;
+}
+
+.ar-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.55rem;
+}
+
+.ar-side {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ar-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.anime-rating.is-rated .ar-tag {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.ar-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--apple-fill);
+  color: var(--muted-foreground);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ar-clear:hover {
+  color: var(--foreground);
+  background: var(--apple-fill-hover);
+}
+
+.ar-stars {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.ar-star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.ar-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ar-fill-half {
+  width: 50%;
+  overflow: hidden;
+}
+
+.ar-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  cursor: pointer;
+}
+
+.ar-zone-l { left: 0; }
+.ar-zone-r { right: 0; }
+
+.ar-caption {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.ar-avg {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.hud-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  padding: 1.15rem;
+  background: var(--apple-surface) !important;
+  color: var(--foreground);
+  box-shadow: var(--apple-specular), var(--apple-shadow) !important;
+}
+
+.kbd-chip {
+  display: inline-block;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--apple-fill);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+/* Episode List Cards */
+.ep-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.ep-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ep-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--apple-surface-subtle);
+  color: var(--foreground);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ep-card:hover {
+  background: var(--apple-fill);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.ep-card.is-playing {
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+.ep-card.is-watched {
+  opacity: 0.65;
+}
+
+.ep-card.is-watched:hover {
+  opacity: 1;
+}
+
+.ep-bg,
+.ep-scrim {
+  display: none;
+}
+
+.ep-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.ep-thumb {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  width: 6.75rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--apple-fill);
+}
+
+.ep-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ep-card:hover .ep-play,
+.ep-card.is-playing .ep-play {
+  opacity: 1;
+}
+
+.ep-play-chip {
+  display: flex;
+  height: 1.9rem;
+  width: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--primary);
+}
+
+.ep-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ep-progress-fill {
+  height: 100%;
+  background: var(--primary);
+}
+
+.ep-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.ep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ep-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.ep-card.is-playing .ep-num {
+  color: var(--primary);
+}
+
+.ep-title {
+  margin-top: 0.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ep-card.is-playing .ep-title {
+  color: var(--primary);
+}
+
+.ep-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.ep-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ep-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.ep-tag.sub {
+  background: var(--apple-fill);
+  color: var(--foreground);
+}
+
+.ep-tag.dub {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.ep-tag.filler {
+  background: #f59e0b;
+  color: #18181b;
+}
+
+.ep-aired {
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.grid-ep-hover {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}

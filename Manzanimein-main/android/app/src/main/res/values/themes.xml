@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Manzanimein" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/manzanimein_black</item>
+        <item name="android:statusBarColor">@color/manzanimein_black</item>
+        <item name="android:navigationBarColor">@color/manzanimein_black</item>
+        <item name="colorPrimary">@color/manzanimein_crimson</item>
+        <item name="colorPrimaryDark">@color/manzanimein_crimson_dark</item>
+        <item name="colorAccent">@color/manzanimein_crimson</item>
+    </style>
+</resources>

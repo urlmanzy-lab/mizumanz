@@ -1,0 +1,391 @@
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================================
+   MANZANIMEIN LIGHTWEIGHT CUPERTINO DESIGN SYSTEM (IPAD / WEBKIT OPTIMIZED)
+   ============================================================================ */
+
+:root,
+html.dark {
+  --radius: 1rem;
+  --background: #0b0b0f;
+  --foreground: #f5f5f7;
+  --card: #16161b;
+  --card-foreground: #f5f5f7;
+  --popover: #1c1c22;
+  --popover-foreground: #f5f5f7;
+  --primary: #ef4444;
+  --primary-rgb: 239, 68, 68;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(120, 120, 128, 0.24);
+  --secondary-foreground: #f5f5f7;
+  --muted: rgba(120, 120, 128, 0.18);
+  --muted-foreground: #aeaeb2;
+  --accent: rgba(239, 68, 68, 0.15);
+  --accent-foreground: #fecaca;
+  --destructive: #ff453a;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(120, 120, 128, 0.22);
+  --ring: #ef4444;
+  --chart-1: #ef4444;
+  --chart-2: #dc2626;
+  --chart-3: #991b1b;
+  --chart-4: #f87171;
+  --chart-5: #7f1d1d;
+  --sidebar: #141419;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: #ef4444;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(239, 68, 68, 0.18);
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+  --sidebar-ring: #ef4444;
+
+  --apple-canvas-elevated: #16161b;
+  --apple-surface: #15151a;
+  --apple-surface-strong: rgba(22, 22, 28, 0.94);
+  --apple-surface-subtle: #1c1c23;
+  --apple-fill: rgba(120, 120, 128, 0.20);
+  --apple-fill-hover: rgba(120, 120, 128, 0.30);
+  --apple-chip: #22222a;
+  --apple-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.48);
+  --apple-shadow-popover: 0 14px 36px -8px rgba(0, 0, 0, 0.65);
+  --apple-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --apple-scrim-strong: rgba(11, 11, 15, 0.90);
+}
+
+html.light {
+  --radius: 1rem;
+  --background: #f2f2f7;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #dc2626;
+  --primary-rgb: 220, 38, 38;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(118, 118, 128, 0.12);
+  --secondary-foreground: #1d1d1f;
+  --muted: rgba(118, 118, 128, 0.10);
+  --muted-foreground: #636366;
+  --accent: rgba(220, 38, 38, 0.10);
+  --accent-foreground: #b91c1c;
+  --destructive: #ff3b30;
+  --border: rgba(60, 60, 67, 0.12);
+  --input: rgba(118, 118, 128, 0.12);
+  --ring: #dc2626;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1d1d1f;
+  --sidebar-primary: #dc2626;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(220, 38, 38, 0.10);
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: rgba(60, 60, 67, 0.12);
+  --sidebar-ring: #dc2626;
+
+  --apple-canvas-elevated: #ffffff;
+  --apple-surface: #ffffff;
+  --apple-surface-strong: rgba(255, 255, 255, 0.94);
+  --apple-surface-subtle: #f7f7fa;
+  --apple-fill: rgba(118, 118, 128, 0.10);
+  --apple-fill-hover: rgba(118, 118, 128, 0.17);
+  --apple-chip: #f2f2f7;
+  --apple-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --apple-shadow-popover: 0 14px 36px -8px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --apple-specular: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --apple-scrim-strong: rgba(242, 242, 247, 0.94);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 65%, transparent) !important;
+  outline-offset: 2px;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--background) !important;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Adaptive Light/Dark Wordmark SVG Swap */
+img.manzanimein-logo-light {
+  display: none !important;
+}
+html.light img.manzanimein-logo-light {
+  display: block !important;
+}
+html.light img.manzanimein-logo-dark {
+  display: none !important;
+}
+
+#__nuxt {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   LIGHTWEIGHT APPLE SURFACES & CONTROLS (NO REPEATED BACKDROP-FILTER LAYERS)
+   ============================================================================ */
+
+.manzanimein-topbar {
+  background: var(--apple-surface-strong);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.apple-sheet,
+.manzanimein-glass {
+  background: var(--apple-surface) !important;
+  color: var(--foreground);
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--apple-specular), var(--apple-shadow) !important;
+}
+
+.apple-popover {
+  background: var(--popover) !important;
+  color: var(--popover-foreground);
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--apple-specular), var(--apple-shadow-popover) !important;
+}
+
+.apple-pill {
+  background: var(--apple-surface-subtle);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--apple-specular);
+  border-radius: 9999px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-pill:hover {
+  background: var(--apple-fill-hover);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.apple-inset {
+  background: var(--apple-fill);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.apple-input {
+  background: var(--apple-fill);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.apple-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.apple-input:focus {
+  background: var(--apple-surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+  outline: none;
+}
+
+.apple-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--apple-fill);
+  border: 1px solid var(--border);
+}
+
+.apple-segment {
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: background-color 0.18s ease, color 0.18s ease;
+  cursor: pointer;
+}
+
+.apple-segment.is-active {
+  background: var(--apple-surface);
+  color: var(--foreground);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.apple-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9999px;
+  background: var(--apple-chip);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-chip:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  color: var(--primary);
+}
+
+.apple-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -4px rgba(var(--primary-rgb), 0.38);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.apple-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.apple-btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.apple-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: var(--apple-surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.apple-btn-secondary:hover:not(:disabled) {
+  background: var(--apple-fill-hover);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.bg-card-background {
+  background: var(--apple-surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
+option {
+  background-color: var(--apple-canvas-elevated);
+  color: var(--foreground);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-rgb), 0.35);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--primary-rgb), 0.65);
+}
+
+@keyframes shimmer {
+  to { transform: translate(100%); }
+}
+
+@keyframes menu-item-in {
+  0% { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.avatar-frame-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-frame {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  z-index: 10;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}

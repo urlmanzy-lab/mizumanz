@@ -1,0 +1,83 @@
+import tailwindcss from '@tailwindcss/vite'
+
+const isCloudflareTarget = Boolean(
+  process.env.NITRO_PRESET === 'cloudflare_module' ||
+  process.env.CLOUDFLARE_WORKERS ||
+  process.env.CF_PAGES
+)
+
+const prePaintThemeScript = `(function(){try{var html=document.documentElement;var saved=localStorage.getItem('manzanimein:theme-mode');var mode=(saved==='light'||saved==='dark')?saved:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');html.classList.remove('dark','light');html.classList.add(mode);html.removeAttribute('data-season');html.style.colorScheme=mode;}catch(e){}})();`
+
+export default defineNuxtConfig({
+  css: [
+    '@/assets/css/styles.css'
+  ],
+
+  vite: {
+    plugins: [tailwindcss()]
+  },
+
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+
+  ...(isCloudflareTarget
+    ? {
+        nitro: {
+          preset: 'cloudflare_module',
+          cloudflare: {
+            deployConfig: true,
+            nodeCompat: true
+          }
+        }
+      }
+    : {}),
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      title: 'Manzanimein — Ad-Free HD Anime Streaming & Manga Reader',
+      titleTemplate: '%s | Manzanimein',
+      script: [
+        { innerHTML: prePaintThemeScript }
+      ],
+      meta: [
+        { name: 'theme-color', content: '#0b0b0f' },
+        { name: 'application-name', content: 'Manzanimein' },
+        { name: 'apple-mobile-web-app-title', content: 'Manzanimein' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+        { name: 'keywords', content: 'manzanimein, watch anime free, ad-free anime streaming, anime sub dub, read manga online, anilist sync, android tv anime app' },
+        { name: 'description', content: 'Watch free HD anime (Sub & Dub) and read manga online on Manzanimein with zero ads, fast Apple Dark & Light UI, profiles & live chat.' },
+        { property: 'og:site_name', content: 'Manzanimein' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:url', content: 'https://manzanimein.vercel.app' },
+        { property: 'og:title', content: 'Manzanimein — Ad-Free HD Anime Streaming & Manga Reader' },
+        { property: 'og:description', content: 'Watch free HD anime (Sub & Dub) and read manga online on Manzanimein with zero ads, fast Apple Dark & Light UI, profiles & live chat.' },
+        { property: 'og:image', content: '/og.svg' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: 'Manzanimein — Ad-Free HD Anime & Manga' },
+        { name: 'twitter:image', content: '/og.svg' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/api/icon/192.png' },
+        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/api/icon/512.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/api/icon/180.png' },
+        { rel: 'manifest', href: '/manifest.webmanifest' }
+      ]
+    }
+  },
+
+  runtimeConfig: {
+    anilistClientSecret: process.env.ANILIST_CLIENT_SECRET || '',
+    public: {
+      anilistClientId: process.env.ANILIST_CLIENT_ID || '',
+      anilistRedirectUri: process.env.ANILIST_REDIRECT_URI || '',
+      mangaVaultApiBase: process.env.MANGA_VAULT_API_BASE || '/api/manga',
+      proxyApiBase: process.env.PROXY_API_BASE || '/api',
+      restatusUrl: process.env.RESTATUS_URL || 'https://github.com/mrcuriousmind3-web/Kuroto',
+      cloudflareUrl: process.env.CLOUDFLARE_MIRROR_URL || 'https://manzanimein.mrcuriousmind3.workers.dev',
+      flixCloudMapUrl: process.env.FLIXCLOUDMAP_URL || '',
+    }
+  }
+})
